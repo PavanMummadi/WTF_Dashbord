@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-400: #34d399;
+  --color-brand-500: #10b981;
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+
+  --color-ink-900: #0b0f12;
+  --color-ink-800: #11161b;
+  --color-ink-700: #161c23;
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-pop-in: pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100vh;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: #f4f6f8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 3D Button System ---------- */
+
+.btn-3d {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  border-radius: 12px;
+  transform: translateY(0);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+  will-change: transform;
+}
+
+.btn-3d:active {
+  transform: translateY(2px);
+}
+
+.btn-3d-primary {
+  color: white;
+  background: linear-gradient(180deg, #10d68a 0%, #0ea968 100%);
+  box-shadow:
+    0 1px 0 1px rgba(255, 255, 255, 0.25) inset,
+    0 -3px 0 0 rgba(0, 0, 0, 0.18) inset,
+    0 6px 0 0 #07703f,
+    0 10px 16px -4px rgba(7, 112, 63, 0.45);
+}
+.btn-3d-primary:hover {
+  filter: brightness(1.05);
+}
+.btn-3d-primary:active {
+  box-shadow:
+    0 1px 0 1px rgba(255, 255, 255, 0.25) inset,
+    0 -1px 0 0 rgba(0, 0, 0, 0.18) inset,
+    0 2px 0 0 #07703f,
+    0 4px 8px -2px rgba(7, 112, 63, 0.45);
+}
+
+.btn-3d-light {
+  color: #1f2937;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f2f4 100%);
+  box-shadow:
+    0 1px 0 1px rgba(255, 255, 255, 0.6) inset,
+    0 -2px 0 0 rgba(0, 0, 0, 0.06) inset,
+    0 4px 0 0 #d7d9dd,
+    0 8px 12px -4px rgba(0, 0, 0, 0.12);
+}
+.btn-3d-light:hover {
+  filter: brightness(1.02);
+}
+.btn-3d-light:active {
+  box-shadow:
+    0 1px 0 1px rgba(255, 255, 255, 0.6) inset,
+    0 -1px 0 0 rgba(0, 0, 0, 0.06) inset,
+    0 2px 0 0 #d7d9dd,
+    0 3px 6px -2px rgba(0, 0, 0, 0.12);
+}
+
+.btn-3d-dark {
+  color: white;
+  background: linear-gradient(180deg, #2a313b 0%, #1a1f26 100%);
+  box-shadow:
+    0 1px 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 -3px 0 0 rgba(0, 0, 0, 0.35) inset,
+    0 6px 0 0 #0d1014,
+    0 10px 16px -4px rgba(0, 0, 0, 0.4);
+}
+.btn-3d-dark:active {
+  box-shadow:
+    0 1px 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 -1px 0 0 rgba(0, 0, 0, 0.35) inset,
+    0 2px 0 0 #0d1014,
+    0 4px 8px -2px rgba(0, 0, 0, 0.4);
+}
+
+.btn-3d-ghost {
+  color: #374151;
+  background: #f8f9fb;
+  box-shadow:
+    0 1px 0 1px rgba(255, 255, 255, 0.7) inset,
+    0 -1px 0 0 rgba(0, 0, 0, 0.05) inset,
+    0 2px 0 0 #e2e4e8,
+    0 4px 6px -2px rgba(0, 0, 0, 0.06);
+}
+.btn-3d-ghost:active {
+  box-shadow:
+    0 1px 0 1px rgba(255, 255, 255, 0.7) inset,
+    0 0 0 0 rgba(0, 0, 0, 0.05) inset,
+    0 1px 0 0 #e2e4e8,
+    0 2px 3px -1px rgba(0, 0, 0, 0.06);
+}
+
+.card-3d {
+  background: white;
+  border-radius: 18px;
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.6) inset,
+    0 2px 4px 0 rgba(15, 23, 42, 0.04),
+    0 8px 24px -8px rgba(15, 23, 42, 0.08);
+}
+
+.icon-3d {
+  border-radius: 14px;
+  box-shadow:
+    0 1px 0 1px rgba(255, 255, 255, 0.5) inset,
+    0 2px 0 0 rgba(0, 0, 0, 0.06),
+    0 4px 8px -2px rgba(0, 0, 0, 0.1);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 8px;
+}
